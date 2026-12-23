@@ -8,7 +8,7 @@ export function createStarScene(): CanvasScene {
 
   return {
     resize(width, height) {
-      const count = Math.round((width * height) / 4200)
+      const count = Math.round((width * height) / 6000)
       stars = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -24,9 +24,15 @@ export function createStarScene(): CanvasScene {
       for (const s of stars) {
         const twinkle = 0.6 + 0.4 * Math.sin(now * 0.001 * s.speed + s.phase)
         ctx.globalAlpha = s.base * twinkle * visibility
-        ctx.beginPath()
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2)
-        ctx.fill()
+        if (s.r < 1.1) {
+          // Sub-pixel-ish stars: a square is indistinguishable and far cheaper than an arc
+          const size = s.r * 1.8
+          ctx.fillRect(s.x - size / 2, s.y - size / 2, size, size)
+        } else {
+          ctx.beginPath()
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2)
+          ctx.fill()
+        }
       }
       ctx.globalAlpha = 1
     },

@@ -11,11 +11,14 @@ interface RipplesProps {
   seed?: number
 }
 
-/** Thin light streaks that drift and fade across still water. */
+/**
+ * Thin streaks of reflected light on still water. Static: animating dozens of
+ * elements inside an SVG repaints the whole scene on every frame.
+ */
 const Ripples: React.FC<RipplesProps> = ({ x, y, width, height, count = 26, seed = 7 }) => {
   const rand = seededRandom(seed)
   return (
-    <g className="fill-dusk-gold/50">
+    <g className="fill-dusk-gold">
       {Array.from({ length: count }, (_, i) => {
         const w = 20 + rand() * 90
         return (
@@ -26,8 +29,7 @@ const Ripples: React.FC<RipplesProps> = ({ x, y, width, height, count = 26, seed
             width={r1(w)}
             height={1.2}
             rx={0.6}
-            className="animate-ripple motion-reduce:animate-none"
-            style={{ animationDelay: `${r1(rand() * 6)}s` }}
+            opacity={r1(0.15 + rand() * 0.3)}
           />
         )
       })}

@@ -67,13 +67,15 @@ const LakesideTown: React.FC<{ className?: string }> = ({ className }) => (
 
     {/* Lake with a faint mirrored shore and drifting light */}
     <rect x={LEFT} y={SHORE} width={SPAN} height={H - SHORE} fill="url(#lake-water)" />
-    <g clipPath="url(#lake-clip)" opacity="0.28">
+    {/* The faint reflection stays still; animating it would double the repaint cost */}
+    <g clipPath="url(#lake-clip)" opacity="0.28" className="**:animate-none">
+
       <g transform={`translate(0 ${SHORE * 2}) scale(1 -1)`}>
         <Shore />
       </g>
     </g>
     <rect x={LEFT} y={SHORE} width={SPAN} height="1.5" className="fill-dusk-gold/40" />
-    <Ripples x={LEFT} y={SHORE + 8} width={SPAN} height={H - SHORE - 20} count={60} />
+    <Ripples x={LEFT} y={SHORE + 8} width={SPAN} height={H - SHORE - 20} count={30} />
   </SceneFrame>
 )
 

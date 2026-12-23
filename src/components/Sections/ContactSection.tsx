@@ -9,7 +9,7 @@ const ContactSection: React.FC = () => (
     <div className="max-w-2xl mx-auto">
       <SectionHeading
         kicker="Chapter IV · Say hello"
-        title="Let's cross paths"
+        title="Let's connect"
         subtitle="Have a project, a role or just want to chat? Send a message my way."
       />
       <Reveal delay={150}>

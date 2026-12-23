@@ -65,6 +65,10 @@ const Skyline: React.FC<SkylineProps> = ({
       for (let j = 0; j < count; j++) {
         const wx = x + 3 + rand() * Math.max(1, w - 9)
         const wy = top + 5 + rand() * Math.max(1, h - 14)
+        const delay = r1(rand() * 7)
+        // Only every third window flickers: each animated SVG element repaints
+        // the whole scene, and a few flickers read the same as many
+        const flickers = (i + j) % 3 === 0
         windows.push(
           <rect
             key={`w${i}-${j}`}
@@ -73,8 +77,10 @@ const Skyline: React.FC<SkylineProps> = ({
             width={3}
             height={4}
             rx={0.5}
-            className="fill-window animate-flicker motion-reduce:animate-none"
-            style={{ animationDelay: `${r1(rand() * 7)}s` }}
+            className={
+              flickers ? 'fill-window animate-flicker motion-reduce:animate-none' : 'fill-window opacity-90'
+            }
+            style={flickers ? { animationDelay: `${delay}s` } : undefined}
           />,
         )
       }

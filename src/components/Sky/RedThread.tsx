@@ -12,25 +12,27 @@ import { buildThreadPath } from '@/utils/threadPath'
 const RedThread: React.FC = () => {
   const { ref, width, height } = useElementSize<HTMLDivElement>()
   const lineRef = useRef<SVGPathElement>(null)
+  const haloRef = useRef<SVGPathElement>(null)
   const glowRef = useRef<SVGPathElement>(null)
   const d = buildThreadPath(width, height)
 
-  useScrollDrawnPath(ref, [lineRef, glowRef], d)
+  useScrollDrawnPath(ref, [lineRef, glowRef, haloRef], d)
 
   return (
     <div ref={ref} aria-hidden className="absolute inset-0 pointer-events-none overflow-x-clip">
       {height > 0 && (
         <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} className="block overflow-visible">
-          <defs>
-            <filter id="thread-glow" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="6" />
-            </filter>
-          </defs>
+          {/* Glow from layered translucent strokes: a blur filter here would be
+              re-rendered over the whole page-tall SVG on every scroll frame */}
+          <path
+            ref={haloRef}
+            d={d}
+            className="fill-none stroke-thread/10 [stroke-width:16] [stroke-linecap:round]"
+          />
           <path
             ref={glowRef}
             d={d}
-            className="fill-none stroke-thread/55 [stroke-width:8] [stroke-linecap:round]"
-            filter="url(#thread-glow)"
+            className="fill-none stroke-thread/25 [stroke-width:7] [stroke-linecap:round]"
           />
           <path
             ref={lineRef}

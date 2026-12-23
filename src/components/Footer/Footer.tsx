@@ -7,14 +7,11 @@ const socials = [
   { href: 'https://github.com/midnightcuberx', label: 'GitHub', Icon: FaGithub },
 ]
 
-/** Closing scene: a farewell line, social links and credits. */
+/** Closing scene: a glowing divider, social links and credits. */
 const Footer: React.FC = () => (
-  <footer className="relative px-6 pt-24 pb-10 text-center">
+  <footer className="relative px-6 pt-16 pb-10 text-center">
     <Reveal>
-      <p className="font-display italic text-3xl md:text-5xl text-dusk-gold/90 m-0 [text-shadow:0_0_24px_rgba(255,220,160,0.45)]">
-        Until our paths cross again.
-      </p>
-      <div className="mx-auto my-8 h-px w-40 bg-linear-to-r from-transparent via-thread to-transparent shadow-[0_0_12px_rgba(255,77,106,0.8)]" />
+      <div className="mx-auto mb-8 h-px w-40 bg-linear-to-r from-transparent via-thread to-transparent shadow-[0_0_12px_rgba(255,77,106,0.8)]" />
       <div className="flex justify-center gap-8">
         {socials.map(({ href, label, Icon }) => (
           <a

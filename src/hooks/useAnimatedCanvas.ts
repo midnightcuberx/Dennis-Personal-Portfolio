@@ -39,7 +39,8 @@ export function useAnimatedCanvas(createScene: () => CanvasScene) {
     let last = performance.now()
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      // Stars and petals are soft shapes: 1.5x looks identical to 2x at ~half the pixels
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
       width = window.innerWidth
       height = window.innerHeight
       canvas.width = width * dpr

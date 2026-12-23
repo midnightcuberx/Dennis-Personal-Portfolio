@@ -18,7 +18,9 @@ const HeroClouds: React.FC = () => (
     {clouds.map((cloud) => (
       <div
         key={cloud}
-        className={`absolute rounded-full blur-3xl animate-drift motion-reduce:animate-none ${cloud}`}
+        // will-change keeps each blurred cloud on its own GPU layer, so drifting
+        // moves the already-blurred bitmap instead of re-blurring every frame
+        className={`absolute rounded-full blur-3xl will-change-transform animate-drift motion-reduce:animate-none ${cloud}`}
       />
     ))}
   </div>

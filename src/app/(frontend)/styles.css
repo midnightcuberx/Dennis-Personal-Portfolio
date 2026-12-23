@@ -55,16 +55,19 @@
 
   --font-display: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
 
+  /*
+   * Performance rule for every animation here: only opacity/transform on HTML
+   * elements (GPU-composited). Animations inside SVG scenes use steps() so they
+   * repaint only at the moment they change, not on every frame.
+   */
   --animate-blink: blink 1s step-start infinite;
   --animate-shimmer: shimmer 8s ease-in-out infinite alternate;
   --animate-drift: drift var(--dur, 60s) ease-in-out infinite alternate;
   --animate-rise-in: rise-in 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-scroll-cue: scroll-cue 2.4s ease-in-out infinite;
   --animate-pulse-star: pulse-star 3s ease-in-out infinite;
-  --animate-flicker: flicker 7s ease-in-out infinite;
-  --animate-ripple: ripple 6s ease-in-out infinite;
-  --animate-sway: sway 8s ease-in-out infinite;
-  --animate-beacon: beacon 2.4s ease-in-out infinite;
+  --animate-flicker: flicker 9s steps(1, end) infinite;
+  --animate-beacon: beacon 2.4s steps(1, end) infinite;
 
   /* Scene silhouettes */
   --color-scene-far: #3a2f6c;
@@ -73,46 +76,26 @@
   --color-window: #ffd9a0;
   --color-blossom: #f6a9c4;
 
+  /* A window light switching off briefly, then back on (stepped: no tweening) */
   @keyframes flicker {
     0%,
-    44%,
-    56%,
     100% {
       opacity: 0.9;
     }
-    50% {
-      opacity: 0.25;
+    48% {
+      opacity: 0.2;
+    }
+    54% {
+      opacity: 0.9;
     }
   }
-  @keyframes ripple {
-    0% {
-      transform: translateX(-24px);
-      opacity: 0;
-    }
-    50% {
-      opacity: 0.7;
-    }
-    100% {
-      transform: translateX(24px);
-      opacity: 0;
-    }
-  }
-  @keyframes sway {
-    0%,
-    100% {
-      transform: rotate(-0.8deg);
-    }
-    50% {
-      transform: rotate(0.8deg);
-    }
-  }
+  /* Aircraft-warning beacon: on, off (stepped) */
   @keyframes beacon {
-    0%,
-    100% {
-      opacity: 0.15;
+    0% {
+      opacity: 1;
     }
     50% {
-      opacity: 1;
+      opacity: 0.15;
     }
   }
 
@@ -125,12 +108,13 @@
       opacity: 0;
     }
   }
+  /* Cross-fades a second, pre-shifted gradient layer over the name */
   @keyframes shimmer {
     from {
-      background-position: 0% center;
+      opacity: 0;
     }
     to {
-      background-position: 100% center;
+      opacity: 1;
     }
   }
   @keyframes drift {
@@ -141,16 +125,16 @@
       transform: translateX(4vw);
     }
   }
+  /* Opacity + transform only: both run on the GPU. Animating filter: blur()
+     here made every hero element repaint each frame while the page loads. */
   @keyframes rise-in {
     from {
       opacity: 0;
       transform: translateY(30px);
-      filter: blur(10px);
     }
     to {
       opacity: 1;
       transform: none;
-      filter: none;
     }
   }
   @keyframes scroll-cue {
@@ -164,17 +148,15 @@
       opacity: 1;
     }
   }
+  /* Fades a pre-drawn glow layer: opacity runs on the GPU, while animating
+     box-shadow would repaint each star on every frame */
   @keyframes pulse-star {
     0%,
     100% {
-      box-shadow:
-        0 0 12px 2px rgba(255, 236, 200, 0.55),
-        0 0 40px 6px rgba(160, 150, 255, 0.25);
+      opacity: 0;
     }
     50% {
-      box-shadow:
-        0 0 20px 6px rgba(255, 236, 200, 0.85),
-        0 0 70px 14px rgba(160, 150, 255, 0.4);
+      opacity: 1;
     }
   }
 }

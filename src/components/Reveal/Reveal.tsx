@@ -28,7 +28,9 @@ const Reveal: React.FC<RevealProps> = ({ children, className, delay = 0, fade = 
       className={cn(
         'group/reveal',
         fade &&
-          'opacity-0 translate-y-10 blur-sm transition-all duration-1000 ease-[cubic-bezier(0.2,0.7,0.2,1)] data-[visible=true]:opacity-100 data-[visible=true]:translate-y-0 data-[visible=true]:blur-none motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 motion-reduce:blur-none',
+          // Only opacity and transform transition (GPU-friendly); a blur here
+          // repainted the whole section on every frame of the reveal
+          'opacity-0 translate-y-10 transition-[opacity,translate] duration-1000 ease-[cubic-bezier(0.2,0.7,0.2,1)] data-[visible=true]:opacity-100 data-[visible=true]:translate-y-0 motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0',
         className,
       )}
     >

@@ -1,5 +1,6 @@
 import React from 'react'
 import { cn } from '@/lib/utils'
+import PauseOffscreen from './PauseOffscreen'
 
 /** How far (in viewBox units) scenery should extend past each side of the drawing. */
 export const SCENE_BLEED = 1600
@@ -29,7 +30,7 @@ const SceneFrame: React.FC<SceneFrameProps> = ({
   fadeBottom = true,
   children,
 }) => (
-  <div
+  <PauseOffscreen
     aria-hidden
     style={{ aspectRatio: `${width} / ${height}` }}
     className={cn(
@@ -45,7 +46,7 @@ const SceneFrame: React.FC<SceneFrameProps> = ({
     >
       {children}
     </svg>
-  </div>
+  </PauseOffscreen>
 )
 
 export default SceneFrame

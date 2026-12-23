@@ -41,9 +41,9 @@ const BlossomTree: React.FC<BlossomTreeProps> = ({ x, y, scale = 1, seed = 3 }) 
             L ${x - 22 * s} ${y - 144 * s} C ${x - 6 * s} ${y - 112 * s}, ${x + 2 * s} ${y - 120 * s}, ${x + 26 * s} ${y - 150 * s}
             L ${x + 32 * s} ${y - 144 * s} C ${x + 10 * s} ${y - 110 * s}, ${x + 8 * s} ${y - 60 * s}, ${x + 8 * s} ${y} Z`}
       />
-      <g className="origin-bottom [transform-box:fill-box] animate-sway motion-reduce:animate-none">
-        {clusters}
-      </g>
+      {/* Still on purpose: swaying a group inside an SVG repaints the whole scene
+          every frame. The falling petals on the sky canvas carry the motion. */}
+      <g>{clusters}</g>
     </g>
   )
 }

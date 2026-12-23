@@ -24,10 +24,28 @@ const TypingText: React.FC<TypingTextProps> = memo(({ title, text }) => {
       <RiseIn
         as="span"
         delay={500}
-        className="block pb-2 text-6xl sm:text-7xl lg:text-8xl xl:text-9xl leading-[1.05] bg-linear-100 from-dusk-gold via-dusk-rose via-35% to-dusk-sky bg-size-[200%_auto] bg-clip-text text-transparent animate-shimmer drop-shadow-[0_0_24px_rgba(255,190,220,0.45)]"
+        className="relative block pb-2 text-6xl sm:text-7xl lg:text-8xl xl:text-9xl leading-[1.05]"
       >
-        {displayText}
-        <span className="animate-blink inline-block w-[0.5ch] text-dusk-rose">|</span>
+        {/* Glow on its own layer via text-shadow, which is far cheaper than a
+            blur filter: neither the shimmer nor each typed letter re-blurs it */}
+        <span
+          aria-hidden
+          className="absolute inset-0 text-transparent select-none [text-shadow:0_0_24px_rgba(255,190,220,0.55)]"
+        >
+          {displayText}
+        </span>
+        <span className="relative bg-linear-100 from-dusk-gold via-dusk-rose via-35% to-dusk-sky bg-size-[200%_auto] bg-clip-text text-transparent">
+          {displayText}
+        </span>
+        {/* Shimmer: the same gradient shifted along, cross-faded in with opacity
+            (GPU-only) instead of sliding the gradient, which repaints every frame */}
+        <span
+          aria-hidden
+          className="absolute inset-0 select-none bg-linear-100 from-dusk-gold via-dusk-rose via-35% to-dusk-sky bg-size-[200%_auto] bg-position-[100%_center] bg-clip-text text-transparent animate-shimmer motion-reduce:animate-none"
+        >
+          {displayText}
+        </span>
+        <span className="relative animate-blink inline-block w-[0.5ch] text-dusk-rose">|</span>
       </RiseIn>
     </h1>
   )

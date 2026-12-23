@@ -30,17 +30,10 @@ const StationCanopy: React.FC = () => (
   </g>
 )
 
-/** Lamp post with a warm, softly pulsing glow. */
+/** Lamp post with a warm, steady glow. */
 const Lamp: React.FC<{ x: number }> = ({ x }) => (
   <g>
-    <circle
-      cx={x}
-      cy={150}
-      r={34}
-      fill="url(#lamp-glow)"
-      className="animate-flicker motion-reduce:animate-none"
-      style={{ animationDuration: '9s' }}
-    />
+    <circle cx={x} cy={150} r={34} fill="url(#lamp-glow)" />
     <rect x={x - 2} y={150} width={4} height={PLATFORM - 150} className="fill-scene-near" />
     <rect x={x - 9} y={144} width={18} height={8} rx={2} className="fill-scene-near" />
     <circle cx={x} cy={154} r={3.5} className="fill-window" />
