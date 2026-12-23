@@ -1,30 +1,37 @@
-'use client'
+import React from 'react'
 import { WorkExperience } from '@/payload-types'
-import React, { memo } from 'react'
 import { formatDate } from '@/utils/date'
+import Reveal from '../Reveal/Reveal'
+import GlassPanel from '../GlassPanel/GlassPanel'
 
-const TimelineElement: React.FC<WorkExperience> = memo(
-  ({ startDate, endDate, title, description, company }) => {
-    return (
-      <div>
-        <li className="mb-10 ms-4">
-          <div className="absolute w-3 h-3 bg-navy-glow rounded-full mt-1.5 -start-1.5 border border-white dark:border-blue-900 dark:bg-blue-700 hover:bg-blue-900"></div>
-          <div className="transition-transform duration-300 hover:translate-x-3 max-w-[600px] wrap-break-words">
-            <time className="mb-1 text-sm font-normal leading-none text-navy-glow dark:text-blue-500">
-              {formatDate(startDate)} - {endDate ? formatDate(endDate) : 'Present'}
-            </time>
-            <h3 className="text-lg font-semibold text-navy-glow dark:text-white">
-              {company} | {title}
-            </h3>
-            <p className="mb-4 text-base font-normal text-navy-glow dark:text-blue-400">
-              {description}
-            </p>
-          </div>
-        </li>
-      </div>
-    )
-  },
+type TimelineElementProps = WorkExperience & { index: number }
+
+/** One role: a glowing knot on the line and a glass card that slides in. */
+const TimelineElement: React.FC<TimelineElementProps> = ({
+  index,
+  startDate,
+  endDate,
+  title,
+  description,
+  company,
+}) => (
+  <li className="relative mb-10 ms-8">
+    <span className="absolute -start-[2.4rem] top-7 size-3 rounded-full bg-thread shadow-[0_0_0_4px_rgba(255,77,106,0.18),0_0_16px_rgba(255,77,106,0.9)]" />
+    <Reveal delay={index * 120}>
+      <GlassPanel className="p-6 md:p-8 transition-transform duration-500 hover:translate-x-2">
+        <time className="block text-xs tracking-[0.25em] uppercase text-dusk-gold/80">
+          {formatDate(startDate)} — {endDate ? formatDate(endDate) : 'Present'}
+        </time>
+        <h3 className="font-display text-2xl md:text-3xl font-semibold mt-2 mb-0 text-white">
+          {title}
+          <span className="block text-lg md:text-xl font-normal italic text-dusk-rose">
+            {company}
+          </span>
+        </h3>
+        <p className="mt-4 mb-0 text-starlight/80 text-base leading-relaxed">{description}</p>
+      </GlassPanel>
+    </Reveal>
+  </li>
 )
 
-TimelineElement.displayName = 'TimelineElement'
 export default TimelineElement

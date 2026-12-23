@@ -1,93 +1,35 @@
 'use client'
 
-import React, { memo, useEffect, useState } from 'react'
+import React from 'react'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { Twirl as Hamburger } from 'hamburger-react'
 import { TbHexagonLetterD } from 'react-icons/tb'
+import { useHasScrolled } from '@/hooks/useHasScrolled'
+import { cn } from '@/lib/utils'
+import { glassClasses } from '../GlassPanel/GlassPanel'
+import DesktopNav from './DesktopNav'
+import MobileNav from './MobileNav'
 
-export interface NavLink {
-  href: string
-  text: string
-}
-
-interface NavBarProps {
-  navElements?: NavLink[]
-}
-
-const NavBar: React.FC<NavBarProps> = memo(({ navElements }) => {
-  const [isOpen, setIsOpen] = useState(false)
-  const pathname = usePathname()
-  const [hasScrolled, setHasScrolled] = useState(false)
-  const toggleMenu = () => setIsOpen(!isOpen)
-
-  useEffect(() => {
-    const scrollHandler = () => {
-      if (window.scrollY > 0) {
-        setHasScrolled(true)
-      } else {
-        setHasScrolled(false)
-      }
-    }
-    window.addEventListener('scroll', scrollHandler)
-
-    return () => {
-      window.removeEventListener('scroll', scrollHandler)
-    }
-  }, [])
+/** Fixed top bar: transparent over the hero, frosted glass once you scroll. */
+const Navbar: React.FC = () => {
+  const hasScrolled = useHasScrolled()
 
   return (
-    <div className="text-white">
-      <nav
-        className={`py-2 px-[5%] pr-[8%] fixed top-0 left-0 min-w-screen z-50 transition-shadow duration-300 bg-navy-deep shadow-lg ${hasScrolled ? 'opacity-90' : ''}`}
-      >
-        <div className="container mx-auto flex items-center justify-between">
-          <Link href="/">
-            <div className="flex flex-row items-center space-x-2">
-              <TbHexagonLetterD size={30} />
-              <p>Dennis Hu</p>
-            </div>
-          </Link>
-
-          {/* Desktop Nav */}
-          <div className="hidden md:flex space-x-15">
-            {navElements?.map((navElement, index) => (
-              <div key={index} className="relative group p-2">
-                <Link href={navElement.href} className="nav-link-text">
-                  {navElement.text}
-                </Link>
-                <span
-                  className={`nav-link-text-underline scale-x-0 group-hover:scale-x-100 ${pathname === navElement.href ? 'scale-x-100' : ''}`}
-                />
-              </div>
-            ))}
-          </div>
-
-          {/* Mobile Toggle */}
-          <div className="md:hidden bg-navy-deep">
-            <Hamburger toggled={isOpen} toggle={toggleMenu} size={30} />
-          </div>
-        </div>
-        {/* Mobile Menu */}
-        <div
-          className={`md:hidden overflow-hidden fixed px-5 left-0 w-screen transition-all duration-300 ease-in-out z-50 ${
-            isOpen ? 'max-h-96 opacity-100 py-4' : 'max-h-0 opacity-0 py-0'
-          }
-        bg-navy-deep`}
-        >
-          {navElements?.map((navElement, index) => (
-            <div key={index} className="p-[5%]">
-              {/* {navElement} */}
-              <Link href={navElement.href} className="nav-link-text">
-                {navElement.text}
-              </Link>
-            </div>
-          ))}
-        </div>
-      </nav>
-    </div>
+    <nav
+      className={cn(
+        'fixed inset-x-0 top-0 z-50 px-[5%] py-2 text-white transition-all duration-500',
+        hasScrolled ? cn(glassClasses, 'border-x-0 border-t-0') : 'border-b border-transparent',
+      )}
+    >
+      <div className="container mx-auto flex items-center justify-between">
+        <Link href="/" className="flex items-center gap-2 no-underline">
+          <TbHexagonLetterD size={30} className="drop-shadow-[0_0_8px_rgba(255,180,210,0.8)]" />
+          <span className="font-display text-xl font-semibold tracking-wide">Dennis Hu</span>
+        </Link>
+        <DesktopNav />
+        <MobileNav />
+      </div>
+    </nav>
   )
-})
+}
 
-NavBar.displayName = 'NavBar'
-export default NavBar
+export default Navbar
