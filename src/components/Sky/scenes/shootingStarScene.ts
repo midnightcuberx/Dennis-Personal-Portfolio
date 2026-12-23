@@ -2,17 +2,22 @@ import type { CanvasScene } from '@/hooks/useAnimatedCanvas'
 
 type ShootingStar = { x: number; y: number; vx: number; vy: number; life: number; max: number }
 
-/** Occasional shooting stars once the sky has started to darken. */
+/** Only once the comet has faded, so the two never compete */
+const START_AFTER_PROGRESS = 0.3
+const MIN_GAP_MS = 8000
+const EXTRA_GAP_MS = 10000
+
+/** A rare shooting star in the night sky, after the comet has gone. */
 export function createShootingStarScene(): CanvasScene {
   const stars: ShootingStar[] = []
-  let untilNext = 2500
+  let untilNext = MIN_GAP_MS
 
   return {
     draw({ ctx, width, height, dt, progress }) {
       untilNext -= dt * 1000
-      if (untilNext <= 0 && progress > 0.08) {
+      if (untilNext <= 0 && progress > START_AFTER_PROGRESS) {
         stars.push(spawn(width, height))
-        untilNext = 2500 + Math.random() * 4500
+        untilNext = MIN_GAP_MS + Math.random() * EXTRA_GAP_MS
       }
 
       ctx.lineWidth = 1.5

@@ -18,7 +18,7 @@ const Hero = async () => {
           as="p"
           className="m-0 uppercase text-xs sm:text-sm tracking-[0.35em] text-dusk-rose/80"
         >
-          Prologue · Under a falling star
+          Prologue
         </RiseIn>
         <div className="mt-6">
           <TypingText title={"Hi, I'm"} text="Dennis Hu" />
