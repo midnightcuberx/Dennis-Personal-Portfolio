@@ -5,14 +5,16 @@ import RiseIn from '../RiseIn/RiseIn'
 import HeroClouds from './HeroClouds'
 import HeroActions from './HeroActions'
 import ScrollCue from './ScrollCue'
+import LakesideTown from '../Scenes/LakesideTown'
 
-/** Opening scene: greeting, about text and calls to action over sunset clouds. */
+/** Opening scene: greeting, about text and calls to action over a lakeside town at dusk. */
 const Hero = async () => {
   const { About } = await ContentService.getHomeData()
 
   return (
     <section className="relative min-h-screen flex items-center overflow-x-clip px-6">
       <HeroClouds />
+      <LakesideTown className="absolute inset-x-0 bottom-0 w-full min-h-56 max-h-[420px]" />
       <div className="relative z-10 max-w-4xl mx-auto w-full pt-28 pb-24">
         <RiseIn
           as="p"
