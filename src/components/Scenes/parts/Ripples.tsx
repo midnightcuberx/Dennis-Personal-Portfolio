@@ -11,28 +11,28 @@ interface RipplesProps {
   seed?: number
 }
 
+/** Three brightness levels, each drawn as a single path. */
+const LEVELS = [0.18, 0.28, 0.4]
+
 /**
- * Thin streaks of reflected light on still water. Static: animating dozens of
- * elements inside an SVG repaints the whole scene on every frame.
+ * Thin streaks of reflected light on still water. Static, and drawn as three
+ * paths (one per brightness) instead of one element per streak, to keep the
+ * scene cheap to paint.
  */
 const Ripples: React.FC<RipplesProps> = ({ x, y, width, height, count = 26, seed = 7 }) => {
   const rand = seededRandom(seed)
+  const paths = LEVELS.map(() => '')
+  for (let i = 0; i < count; i++) {
+    const w = r1(20 + rand() * 90)
+    const sx = r1(x + rand() * (width - w))
+    const sy = r1(y + rand() * height)
+    paths[i % LEVELS.length] += `M${sx} ${sy}h${w}v1.2h${-w}Z`
+  }
   return (
     <g className="fill-dusk-gold">
-      {Array.from({ length: count }, (_, i) => {
-        const w = 20 + rand() * 90
-        return (
-          <rect
-            key={i}
-            x={r1(x + rand() * (width - w))}
-            y={r1(y + rand() * height)}
-            width={r1(w)}
-            height={1.2}
-            rx={0.6}
-            opacity={r1(0.15 + rand() * 0.3)}
-          />
-        )
-      })}
+      {paths.map((d, i) => (
+        <path key={i} d={d} opacity={LEVELS[i]} />
+      ))}
     </g>
   )
 }

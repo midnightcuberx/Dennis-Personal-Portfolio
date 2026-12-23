@@ -12,7 +12,11 @@ interface TreelineProps {
   className?: string
 }
 
-/** A soft, bumpy band of tree tops that hides hard edges along a shore or ridge. */
+/**
+ * A soft, bumpy band of tree tops that hides hard edges along a shore or ridge.
+ * Drawn as ONE path of circles rather than hundreds of <circle> elements, which
+ * is much cheaper for the browser to lay out and paint.
+ */
 const Treeline: React.FC<TreelineProps> = ({
   from,
   to,
@@ -23,18 +27,16 @@ const Treeline: React.FC<TreelineProps> = ({
   className = 'fill-scene-mid',
 }) => {
   const rand = seededRandom(seed)
-  const crowns: React.ReactNode[] = []
-  for (let x = from, i = 0; x < to; i++) {
-    const r = minSize + rand() * (maxSize - minSize)
-    crowns.push(<circle key={i} cx={r1(x)} cy={r1(baseY - r * 0.4)} r={r1(r)} />)
+  let d = `M${from} ${baseY - 2}H${to}V${baseY + 0.5}H${from}Z`
+  for (let x = from; x < to; ) {
+    const r = r1(minSize + rand() * (maxSize - minSize))
+    const cx = r1(x)
+    const cy = r1(baseY - r * 0.4)
+    // A full circle as two arcs
+    d += `M${r1(cx - r)} ${cy}a${r} ${r} 0 1 0 ${r1(r * 2)} 0a${r} ${r} 0 1 0 ${r1(-r * 2)} 0`
     x += r * (0.9 + rand() * 0.8)
   }
-  return (
-    <g className={className}>
-      {crowns}
-      <rect x={from} y={baseY - 2} width={to - from} height={2.5} />
-    </g>
-  )
+  return <path d={d} className={className} />
 }
 
 export default Treeline

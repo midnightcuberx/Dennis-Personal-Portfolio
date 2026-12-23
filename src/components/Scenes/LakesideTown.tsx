@@ -36,7 +36,12 @@ const LakesideTown: React.FC<{ className?: string }> = ({ className }) => (
     width={W}
     height={H}
     fadeBottom={false}
-    className={cn('mask-b-from-70% mask-b-to-100% mask-no-repeat', className)}
+    // Fully static and on its own GPU layer: it is painted once, then only
+    // composited, so nothing else in the hero can make it repaint
+    className={cn(
+      'mask-b-from-70% mask-b-to-100% mask-no-repeat transform-gpu **:animate-none',
+      className,
+    )}
   >
     <defs>
       <linearGradient id="lake-water" x1="0" y1="0" x2="0" y2="1">
@@ -65,11 +70,9 @@ const LakesideTown: React.FC<{ className?: string }> = ({ className }) => (
 
     <Shore />
 
-    {/* Lake with a faint mirrored shore and drifting light */}
+    {/* Lake with a faint mirrored shore and streaks of light */}
     <rect x={LEFT} y={SHORE} width={SPAN} height={H - SHORE} fill="url(#lake-water)" />
-    {/* The faint reflection stays still; animating it would double the repaint cost */}
-    <g clipPath="url(#lake-clip)" opacity="0.28" className="**:animate-none">
-
+    <g clipPath="url(#lake-clip)" opacity="0.28">
       <g transform={`translate(0 ${SHORE * 2}) scale(1 -1)`}>
         <Shore />
       </g>
