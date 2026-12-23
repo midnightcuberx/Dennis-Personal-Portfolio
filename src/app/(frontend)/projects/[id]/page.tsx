@@ -1,12 +1,13 @@
 //'use cache'
 
+import { redirect } from 'next/navigation'
 import Navbar from '@/components/Navbar/Navbar'
 import Footer from '@/components/Footer/Footer'
 import Handlers from '@/handlers/Handlers'
-import { redirect } from 'next/navigation'
-import { FiLink2 } from 'react-icons/fi'
-import { FaGithub } from 'react-icons/fa'
-import { Badge } from '@/components/ui/badge'
+import GlassPanel from '@/components/GlassPanel/GlassPanel'
+import RiseIn from '@/components/RiseIn/RiseIn'
+import ProjectLinks from '@/components/ProjectCard/ProjectLinks'
+import ProjectTags from '@/components/ProjectCard/ProjectTags'
 
 interface ProjectPageProps {
   params: Promise<{ id: string }>
@@ -19,54 +20,41 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   }
 
   return (
-    <div className="flex flex-col">
-      <div className="min-h-screen mb-10 flex items-center justify-center text-navy-deep">
-        <Navbar navElements={[{ href: '/#projects', text: 'Projects' }]} />
-        <div className="mt-30 mx-[5%] w-full md:w-[75%] lg:w-[50%]">
-          <div className="flex flex-col gap-6 items-center justify-center">
-            <h1 className="text-3xl font-bold mb-4 text-navy-deep">{project.projectName}</h1>
-            <img
-              src={`/${project.image}`}
-              alt={project.projectName}
-              width={600}
-              height={450}
-              className="w-full h-auto rounded-lg mb-6"
-            />
-            <div className="flex flex-wrap gap-4 mt-4">
-              {project.tags.map((tag) => (
-                <Badge key={tag.tag} variant="outline">
-                  {tag.tag}
-                </Badge>
-              ))}
-            </div>
-            <div className="flex justify-between gap-2 text-navy-deep">
-              {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  className="flex items-center gap-2 hover:underline"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <FiLink2 /> Live Project
-                </a>
-              )}
-              {project.githubUrl && (
-                <a
-                  href={project.githubUrl}
-                  className="flex items-center gap-2 hover:underline"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <FaGithub /> GitHub Repository
-                </a>
-              )}
-            </div>
-            <p className="whitespace-pre-line">{project.description}</p>
-          </div>
+    <>
+      <Navbar />
+      <section className="min-h-screen px-6 pt-32 pb-16">
+        <div className="mx-auto w-full md:w-[75%] lg:w-[55%] flex flex-col items-center gap-6">
+          <RiseIn as="p" className="m-0 uppercase text-xs sm:text-sm tracking-[0.35em] text-dusk-rose/80">
+            A closer look
+          </RiseIn>
+          <RiseIn delay={150}>
+            <h1 className="font-display text-5xl md:text-7xl font-semibold text-center m-0 [text-shadow:0_0_18px_rgba(255,214,230,0.45),0_0_50px_rgba(160,140,255,0.35)]">
+              {project.projectName}
+            </h1>
+          </RiseIn>
+          <RiseIn delay={300} className="w-full">
+            <GlassPanel className="overflow-hidden p-2">
+              <img
+                src={`/${project.image}`}
+                alt={project.projectName}
+                width={600}
+                height={450}
+                className="w-full h-auto rounded-2xl"
+              />
+            </GlassPanel>
+          </RiseIn>
+          <RiseIn delay={450} className="w-full">
+            <GlassPanel className="bg-dusk-ink/35 p-6 md:p-10 flex flex-col gap-5">
+              <ProjectTags tags={project.tags} />
+              <ProjectLinks liveUrl={project.liveUrl} githubUrl={project.githubUrl} />
+              <p className="m-0 whitespace-pre-line text-starlight/85 leading-relaxed">
+                {project.description}
+              </p>
+            </GlassPanel>
+          </RiseIn>
         </div>
-      </div>
-
+      </section>
       <Footer />
-    </div>
+    </>
   )
 }
